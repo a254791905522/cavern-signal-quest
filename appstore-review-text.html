@@ -9,9 +9,10 @@
     h1 { font-size: 28px; margin-bottom: 8px; }
     .lede { color: #555; margin-top: 0; }
     .field { background: #f5fbf7; border-left: 4px solid #31cf72; padding: 14px 18px; margin: 14px 0; border-radius: 4px; }
-    .field-label { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; color: #2a8a52; }
-    .field-value { white-space: pre-wrap; margin-top: 6px; }
-    .promo-text { background: #fff8e6; border-left: 4px solid #e0a800; padding: 16px 20px; margin-top: 24px; border-radius: 4px; white-space: pre-wrap; }
+    .field > label { display: block; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; color: #2a8a52; }
+    .field > .value { display: block; margin: 6px 0 0 0; white-space: pre-wrap; font-family: inherit; font-size: inherit; color: inherit; }
+    .field.promo { background: #fff8e6; border-left-color: #e0a800; }
+    .field.promo > label { color: #8a6a00; }
     h2 { margin-top: 36px; }
   </style>
 </head>
@@ -20,23 +21,23 @@
   <p class="lede">Complete App Store Connect metadata for copy-paste during submission.</p>
 
   <div class="field">
-    <div class="field-label">App Name</div>
-    <div class="field-value">Cavern Signal Quest</div>
+    <label>App Name</label>
+    <pre class="value">Cavern Signal Quest</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Subtitle</div>
-    <div class="field-value">Sonar puzzle in the dark</div>
+    <label>Subtitle</label>
+    <pre class="value">Sonar puzzle in the dark</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Promotional Text (170 chars)</div>
-    <div class="field-value">Send a sonar pulse into the dark. Read the cave. Dodge the shadows. Reach the exit before your pulses run out. 50 offline levels of tense exploration.</div>
+    <label>Promotional Text</label>
+    <pre class="value">Send a sonar pulse into the dark. Read the cave. Dodge the shadows. Reach the exit before your pulses run out. 50 offline levels of tense exploration.</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Description</div>
-    <div class="field-value">Cavern Signal Quest is an offline sonar exploration puzzle for iPhone.
+    <label>Description</label>
+    <pre class="value">Cavern Signal Quest is an offline sonar exploration puzzle for iPhone.
 
 You are a lone point of light trapped inside a pitch-black cave. The walls are hidden. The shadow creatures are hidden. Even the exit is hidden. Your only tool is a sonar pulse — tap the PULSE button to send an expanding ring through the cavern that briefly lights up every wall, every creature, and the exit for just over a second. Then the dark swallows everything again.
 
@@ -68,59 +69,62 @@ KEY FEATURES
 - Bump-to-reveal: colliding with a wall briefly exposes it.
 - Local progress saving; no internet required.
 - No ads, no IAP, no accounts, no analytics, no tracking.
-- Portrait orientation, iPhone only, suitable for all ages (4+).</div>
+- Portrait orientation, iPhone only, suitable for all ages (4+).</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Keywords (100 chars, comma-separated)</div>
-    <div class="field-value">sonar,dark,cave,puzzle,explore,navigate,shadow,pulse,signal,blind,stealth,offline,levels</div>
+    <label>Keywords</label>
+    <pre class="value">sonar,dark,cave,puzzle,explore,navigate,shadow,pulse,signal,blind,stealth,offline,levels</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Support URL</div>
-    <div class="field-value">https://cavern-signal-quest.vercel.app/</div>
+    <label>Support URL</label>
+    <pre class="value">https://cavern-signal-quest.vercel.app/</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Privacy Policy URL</div>
-    <div class="field-value">https://cavern-signal-quest.vercel.app/privacy.html</div>
+    <label>Privacy Policy URL</label>
+    <pre class="value">https://cavern-signal-quest.vercel.app/privacy.html</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Primary Category</div>
-    <div class="field-value">Games</div>
+    <label>Primary Category</label>
+    <pre class="value">Games</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Secondary Category</div>
-    <div class="field-value">Puzzle</div>
+    <label>Secondary Category</label>
+    <pre class="value">Puzzle</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Content Rights</div>
-    <div class="field-value">This app does not contain third-party content. All artwork, code, and design are original.</div>
+    <label>Content Rights</label>
+    <pre class="value">This app does not contain third-party content. All artwork, code, and design are original.</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Age Rating</div>
-    <div class="field-value">4+ (No objectionable content)</div>
+    <label>Age Rating</label>
+    <pre class="value">4+ (No objectionable content)</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">Data Collection Disclosure</div>
-    <div class="field-value">Cavern Signal Quest does not collect, store, transmit, or share any personal information. The app is fully offline with no accounts, no ads, no in-app purchases, no analytics, and no tracking. The only data stored is gameplay progress (the highest unlocked level), which is saved locally on the device and is never sent anywhere.</div>
+    <label>Data Collection Disclosure</label>
+    <pre class="value">Cavern Signal Quest does not collect, store, transmit, or share any personal information. The app is fully offline with no accounts, no ads, no in-app purchases, no analytics, and no tracking. The only data stored is gameplay progress (the highest unlocked level), which is saved locally on the device and is never sent anywhere.</pre>
   </div>
 
   <div class="field">
-    <div class="field-label">What's New in Version 1.0</div>
-    <div class="field-value">Initial release of Cavern Signal Quest. 50 offline sonar-exploration puzzle levels with scaling difficulty, shadow creature AI, and local progress saving.</div>
+    <label>What's New in Version 1.0</label>
+    <pre class="value">Initial release of Cavern Signal Quest. 50 offline sonar-exploration puzzle levels with scaling difficulty, shadow creature AI, and local progress saving.</pre>
   </div>
 
   <h2>Review Notes for Apple</h2>
-  <div class="promo-text">Cavern Signal Quest is a fully offline single-player puzzle game. There are no accounts, no network calls, no ads, and no in-app purchases. To play: drag anywhere on the screen to move the light, tap the PULSE button (bottom-right) to briefly reveal the cave walls, shadow creatures, and the exit, then reach the glowing exit portal on the right side of the cave. Avoid the shadow creatures — if one touches the player the level fails. There are 50 levels of increasing difficulty.
+  <div class="field promo">
+    <label>Review Notes for Apple</label>
+    <pre class="value">Cavern Signal Quest is a fully offline single-player puzzle game. There are no accounts, no network calls, no ads, and no in-app purchases. To play: drag anywhere on the screen to move the light, tap the PULSE button (bottom-right) to briefly reveal the cave walls, shadow creatures, and the exit, then reach the glowing exit portal on the right side of the cave. Avoid the shadow creatures — if one touches the player the level fails. There are 50 levels of increasing difficulty.
 
 The app uses ITSAppUsesNonExemptEncryption = false because it contains no encryption functionality.
 
-All screenshots are captured from actual gameplay on iPhone. The app supports portrait orientation only and iPhone only.</div>
+All screenshots are captured from actual gameplay on iPhone. The app supports portrait orientation only and iPhone only.</pre>
+  </div>
 </body>
 </html>
