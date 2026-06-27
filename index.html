@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cavern Signal Quest</title>
+  <meta name="description" content="An offline sonar exploration puzzle. Navigate dark caves with limited pulses, avoid shadow creatures, and find the exit.">
+  <style>
+    :root {
+      --bg: #050811;
+      --bg-soft: #0b1226;
+      --card: #0e1730;
+      --text: #e8f1ff;
+      --muted: #8da2c4;
+      --accent: #19c8ff;
+      --accent-2: #34f9c8;
+      --warn: #f23a78;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 18px 48px rgba(0,0,0,.55);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(25,200,255,.10), transparent 60%),
+        radial-gradient(900px 500px at 90% 110%, rgba(52,249,200,.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 88px 20px 56px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1px solid rgba(25,200,255,.35);
+      border-radius: 999px;
+      background: rgba(25,200,255,.08);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 68px);
+      margin: 0 0 14px;
+      letter-spacing: -.02em;
+      background: linear-gradient(120deg, #ffffff 10%, var(--accent) 60%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .subtitle {
+      font-size: clamp(17px, 2.4vw, 21px);
+      color: var(--accent-2);
+      margin: 0 0 18px;
+      font-weight: 500;
+    }
+    .hero .intro {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Section headers */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section h2 {
+      font-size: 28px;
+      margin: 0 0 28px;
+      letter-spacing: -.01em;
+    }
+
+    /* Screenshots */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .shot-card:hover { transform: translateY(-4px); border-color: rgba(25,200,255,.40); }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+    }
+    .shot-card .shot-body { padding: 16px 18px 20px; }
+    .shot-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+    .shot-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* About card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+    }
+    .card p { margin: 0 0 14px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Feature cards */
+    .features, .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .features .card, .feature-grid .card {
+      padding: 22px 24px;
+      border-radius: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: rgba(25,200,255,.14);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .features h3, .feature-grid h3 { margin: 0 0 8px; font-size: 17px; }
+    .features p, .feature-grid p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* App info */
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .info > div {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .info .label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .info .value { font-size: 15px; color: var(--text); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer > div { margin: 6px 0; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 40px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 1. Hero -->
+    <header class="hero">
+      <div class="badge">Offline Sonar Exploration Puzzle</div>
+      <h1>Cavern Signal Quest</h1>
+      <p class="subtitle">Send a pulse. Read the dark. Reach the exit.</p>
+      <p class="intro">
+        Cavern Signal Quest is a tense, fully offline exploration puzzle built with SpriteKit.
+        You control a lone point of light inside a pitch-black cave, armed with only a handful of sonar
+        pulses. Each pulse briefly reveals the walls, the wandering shadow creatures, and the exit &mdash;
+        then the dark returns. Plan your path, manage your pulses, and slip past the shadows.
+      </p>
+    </header>
+
+    <!-- 2. Screenshots -->
+    <section class="screens">
+      <h2>Screenshots</h2>
+      <div class="grid">
+        <div class="shot-card">
+          <img src="screenshots_65/01_main_menu.png" alt="Main menu of Cavern Signal Quest">
+          <div class="shot-body">
+            <h3>Main Menu</h3>
+            <p>The starting point &mdash; choose a level and descend into the cave.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/02_pulse_reveal.png" alt="A sonar pulse reveals cave walls and shadow creatures">
+          <div class="shot-body">
+            <h3>Pulse Reveal</h3>
+            <p>Tap PULSE to fire a sonar ring that briefly lights up the whole cave.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/03_navigate_dark.png" alt="Dragging the light through the dark cave">
+          <div class="shot-body">
+            <h3>Navigate the Dark</h3>
+            <p>Drag to move your light through the blackness, remembering what the pulse showed.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/04_avoid_shadows.png" alt="Avoiding a chasing shadow creature">
+          <div class="shot-body">
+            <h3>Avoid the Shadows</h3>
+            <p>Shadow creatures patrol the cave and chase you when you get too close.</p>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="screenshots_65/05_level_clear.png" alt="Level complete screen">
+          <div class="shot-body">
+            <h3>Level Clear</h3>
+            <p>Reach the glowing exit to clear the cave and unlock the next level.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About -->
+    <section>
+      <h2>About Cavern Signal Quest</h2>
+      <div class="card">
+        <p>
+          Cavern Signal Quest is a single-player exploration puzzle developed with SpriteKit and
+          Objective-C. You guide a small glowing light across a procedurally generated cave that is
+          completely dark by default. Your only tool is a sonar pulse: tapping the PULSE button sends
+          out an expanding ring that briefly illuminates every wall, every shadow creature, and the
+          exit for about 1.4 seconds before the cave plunges back into darkness.
+        </p>
+        <p>
+          The game contains 50 hand-tuned levels of increasing difficulty. Walls grow more numerous
+          (from 2 up to 7), shadow creatures multiply (from 1 up to 5), and your pulse quota shrinks
+          from 8 down to 3 as you go deeper. Each cave is built around a player start on the left and
+          an exit portal on the right, with crystal walls and roaming shadows in between. Progress is
+          saved locally on the device, so clearing a cave permanently unlocks the next.
+        </p>
+        <p>
+          Movement is drag-based and smooth, with the light following your touch at a fixed speed and
+          bumping into walls (a bump briefly reveals that wall). Shadow creatures wander randomly and
+          bounce off walls while patrolling, but the moment you enter their aggro radius they switch to
+          a faster chase. There is no score and no star rating &mdash; reaching the exit is the only
+          goal, and every cleared level opens the next. The entire experience is offline with no ads,
+          no in-app purchases, no accounts, and no tracking.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. How to Play -->
+    <section>
+      <h2>How to Play</h2>
+      <div class="features">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Drag to Move</h3>
+          <p>Touch and drag anywhere on the cave. Your light follows your finger, gliding through the dark at a steady pace.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Fire a Pulse</h3>
+          <p>Tap the PULSE button to send out a sonar ring that reveals all walls, creatures, and the exit for about 1.4 seconds.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Memorize the Layout</h3>
+          <p>While the cave is lit, study where the crystal walls and shadow creatures sit, then plan a safe route to the exit.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">4</div>
+          <h3>Manage Your Pulses</h3>
+          <p>Each level gives you a limited quota of pulses (8 down to 3). Spend them wisely &mdash; they do not recharge.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">5</div>
+          <h3>Avoid the Shadows</h3>
+          <p>Shadow creatures patrol randomly but chase you when you get close. Steer wide of them &mdash; one touch ends the level.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">6</div>
+          <h3>Reach the Exit</h3>
+          <p>Get your light to the glowing exit portal on the right side of the cave to clear the level and unlock the next.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Support -->
+    <section>
+      <h2>Support</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <h3>How do I play?</h3>
+          <p>Drag to move your light, tap PULSE to briefly reveal the cave, and reach the exit on the right. Avoid the shadow creatures &mdash; contact ends the level. Use the How to Play section above for the full guide.</p>
+        </div>
+        <div class="card">
+          <h3>Does it need internet?</h3>
+          <p>No. Cavern Signal Quest is fully offline. There are no ads, no in-app purchases, no accounts, and no analytics. All progress is saved only on your device.</p>
+        </div>
+        <div class="card">
+          <h3>Need help?</h3>
+          <p>For support, visit the App Store product page for Cavern Signal Quest. Since the game is offline and self-contained, most questions are answered by the in-game hints and the How to Play guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. App Information -->
+    <section>
+      <h2>App Information</h2>
+      <div class="info">
+        <div><span class="label">Genre</span><div class="value">Games / Puzzle</div></div>
+        <div><span class="label">Compatibility</span><div class="value">iOS 15.0 or later</div></div>
+        <div><span class="label">Device Support</span><div class="value">iPhone only</div></div>
+        <div><span class="label">Age Rating</span><div class="value">4+</div></div>
+        <div><span class="label">Version</span><div class="value">1.0</div></div>
+        <div><span class="label">Language</span><div class="value">English</div></div>
+        <div><span class="label">Privacy</span><div class="value">No data collected</div></div>
+        <div><span class="label">Bundle ID</span><div class="value">com.rosewood.pulsesonartrail.game</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Cavern Signal Quest. All rights reserved.</div>
+    <div><a href="/privacy.html">Privacy Policy</a></div>
+  </footer>
+</body>
+</html>
