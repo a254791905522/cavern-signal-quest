@@ -2,7 +2,7 @@
 
 ## App Identity
 - **App Name**: Cavern Signal Quest
-- **Bundle ID**: com.rosewood.pulsesonartrail.game
+- **Bundle ID**: com.rosewood.cavernsignalquest.game
 - **Version**: 1.0
 - **Platform**: iOS (iPhone only)
 - **Minimum iOS**: 15.0

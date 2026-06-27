@@ -1,7 +1,7 @@
 # Cavern Signal Quest - Publish Checklist
 
 ## 1. Project Configuration
-- [x] Bundle ID contains 'rosewood': com.rosewood.pulsesonartrail.game
+- [x] Bundle ID contains 'rosewood': com.rosewood.cavernsignalquest.game
 - [x] TARGETED_DEVICE_FAMILY: "1" (iPhone only)
 - [x] No iPad support (UIDeviceFamily = 1 only)
 - [x] project.yml has no hardcoded signing restrictions
@@ -65,7 +65,7 @@
 ## 10. Archive Build
 - [ ] xcodebuild archive with CODE_SIGNING_ALLOWED=NO for verification
 - [ ] Verify .app contains: Assets.car, AppIcon*.png, LaunchScreen.storyboardc
-- [ ] Verify CFBundleIdentifier = com.rosewood.pulsesonartrail.game
+- [ ] Verify CFBundleIdentifier = com.rosewood.cavernsignalquest.game
 - [ ] Verify CFBundleDisplayName = Cavern Signal Quest
 - [ ] Verify UIDeviceFamily = 1
 
@@ -78,7 +78,7 @@
 
 ## 12. App Store Connect
 - [ ] App name: Cavern Signal Quest
-- [ ] Bundle ID: com.rosewood.pulsesonartrail.game
+- [ ] Bundle ID: com.rosewood.cavernsignalquest.game
 - [ ] Support URL: https://cavern-signal-quest.vercel.app/
 - [ ] Privacy Policy URL: https://cavern-signal-quest.vercel.app/privacy.html
 - [ ] Screenshots uploaded (1284x2778 and 1242x2208)

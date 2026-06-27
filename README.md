@@ -2,7 +2,7 @@
 
 App name: Cavern Signal Quest
 
-Bundle ID: com.rosewood.pulsesonartrail.game
+Bundle ID: com.rosewood.cavernsignalquest.game
 
 Device support: iPhone only
 
